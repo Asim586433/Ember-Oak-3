@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ember &amp; Oak — Modern American Restaurant | Fine Dining &amp; Online Reservations</title>
+  <meta name="description" content="Ember &amp; Oak is a modern American restaurant featuring wood-fired cuisine, craft cocktails, and an award-winning dining experience. Book your table online today.">
+  <meta name="keywords" content="restaurant website, online reservations, best dining experience, food menu, fine dining, modern american restaurant, wood-fired cuisine">
+  <meta name="author" content="Ember &amp; Oak Restaurant Group">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Ember &amp; Oak — Where Fire Meets Flavor">
+  <meta property="og:description" content="Modern American restaurant with wood-fired cuisine, craft cocktails, and an unforgettable dining experience.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.emberandoak.com">
+  <meta property="og:image" content="https://picsum.photos/seed/emberog/1200/630">
+  <link rel="canonical" href="https://www.emberandoak.com">
+
+  <!-- Schema.org structured data -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Restaurant",
+    "name":"Ember & Oak",
+    "image":"https://picsum.photos/seed/emberhero/1200/630",
+    "url":"https://www.emberandoak.com",
+    "telephone":"+12125550142",
+    "priceRange":"$$$",
+    "servesCuisine":["Modern American","Wood-Fired"],
+    "address":{"@type":"PostalAddress","streetAddress":"142 West 49th Street","addressLocality":"New York","addressRegion":"NY","postalCode":"10020","addressCountry":"US"},
+    "openingHoursSpecification":[
+      {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"17:00","closes":"22:00"},
+      {"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday"],"opens":"17:00","closes":"23:00"},
+      {"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"16:00","closes":"21:00"}
+    ],
+    "aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"342"}
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================
+       CUSTOM PROPERTIES
+    ========================================== */
+    :root {
+      --bg:#111111;
+      --bg-alt:#1a1a1a;
+      --surface:#222222;
+      --border:#2a2a2a;
+      --border-light:#333;
+      --text:#F5F0EB;
+      --text-muted:#9A9590;
+      --accent:#C9A84C;
+      --accent-hover:#D4B85A;
+      --accent-dark:#8B6F47;
+      --error:#e74c3c;
+      --success:#2ecc71;
+      --white:#F5F0EB;
+      --black:#0a0a0a;
+      --ff-display:'Playfair Display',Georgia,serif;
+      --ff-body:'Lora',Georgia,serif;
+      --transition:0.3s ease;
+      --max-w:1200px;
+      --section-py:clamp(4rem,8vw,7rem);
+      --radius:6px;
+    }
+
+    /* ==========================================
+       RESET & BASE
+    ========================================== */
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:80px}
+    body{
+      font-family:var(--ff-body);font-size:16px;line-height:1.7;
+      color:var(--text);background:var(--bg);overflow-x:hidden;
+      -webkit-font-smoothing:antialiased;
+    }
+    body.no-scroll{overflow:hidden}
+
+    /* Grain overlay */
+    body::after{
+      content:'';position:fixed;inset:0;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity:0.025;pointer-events:none;z-index:99999;
+    }
+
+    img{max-width:100%;height:auto;display:block}
+    a{color:var(--accent);text-decoration:none;transition:color var(--transition)}
+    a:hover{color:var(--accent-hover)}
+    ul{list-style:none}
+    h1,h2,h3,h4,h5{font-family:var(--ff-display);font-weight:600;line-height:1.2;color:var(--text)}
+    h1{font-size:clamp(2.5rem,5vw,4.5rem)}
+    h2{font-size:clamp(2rem,4vw,3.2rem)}
+    h3{font-size:clamp(1.3rem,2.5vw,1.7rem)}
+    h4{font-size:1.15rem}
+    p{color:var(--text-muted)}
+    .container{width:90%;max-width:var(--max-w);margin:0 auto}
+
+    /* ==========================================
+       UTILITY CLASSES
+    ========================================== */
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+    .overline{
+      display:block;font-family:var(--ff-body);font-size:0.75rem;font-weight:600;
+      letter-spacing:0.25em;text-transform:uppercase;color:var(--accent);margin-bottom:0.75rem;
+    }
+
+    .section{padding:var(--section-py) 0}
+    .section-dark{background:var(--bg)}
+    .section-surface{background:var(--bg-alt)}
+
+    .section-header{text-align:center;margin-bottom:3.5rem}
+    .section-header h2{margin-bottom:1rem}
+    .section-header p{max-width:600px;margin:0 auto;color:var(--text-muted);font-size:1.05rem}
+
+    /* ==========================================
+       BUTTONS
+    ========================================== */
+    .btn{
+      display:inline-block;padding:0.85rem 2rem;font-family:var(--ff-body);
+      font-size:0.85rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;
+      border:2px solid var(--accent);color:var(--accent);background:transparent;
+      cursor:pointer;transition:all var(--transition);border-radius:var(--radius);
+    }
+    .btn:hover,.btn:focus-visible{background:var(--accent);color:var(--bg)}
+    .btn-filled{background:var(--accent);color:var(--bg)}
+    .btn-filled:hover,.btn-filled:focus-visible{background:var(--accent-hover);border-color:var(--accent-hover)}
+    .btn-sm{padding:0.55rem 1.2rem;font-size:0.75rem}
+
+    /* ==========================================
+       REVEAL ANIMATION
+    ========================================== */
+    .reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+
+    /* ==========================================
+       NAVIGATION
+    ========================================== */
+    .nav{
+      position:fixed;top:0;left:0;right:0;z-index:1000;
+      padding:1.25rem 0;transition:background var(--transition),padding var(--transition),box-shadow var(--transition);
+    }
+    .nav.scrolled{
+      background:rgba(10,10,10,0.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+      padding:0.85rem 0;box-shadow:0 2px 30px rgba(0,0,0,0.4);
+    }
+    .nav-inner{display:flex;align-items:center;justify-content:space-between}
+    .nav-brand{font-family:var(--ff-display);font-size:1.5rem;font-weight:700;color:var(--text);letter-spacing:0.02em}
+    .nav-brand span{color:var(--accent)}
+    .nav-links{display:flex;align-items:center;gap:2rem}
+    .nav-links a{
+      font-family:var(--ff-body);font-size:0.8rem;font-weight:600;letter-spacing:0.1em;
+      text-transform:uppercase;color:var(--text-muted);transition:color var(--transition);position:relative;
+    }
+    .nav-links a::after{
+      content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;
+      background:var(--accent);transition:width var(--transition);
+    }
+    .nav-links a:hover{color:var(--text)}
+    .nav-links a:hover::after{width:100%}
+    .nav-cta{
+      padding:0.6rem 1.4rem!important;font-size:0.75rem!important;
+      border:1.5px solid var(--accent);color:var(--accent)!important;transition:all var(--transition)!important;
+    }
+    .nav-cta:hover{background:var(--accent)!important;color:var(--bg)!important}
+    .nav-cta::after{display:none!important}
+
+    .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;z-index:1100}
+    .hamburger span{display:block;width:24px;height:2px;background:var(--text);transition:all var(--transition)}
+    .hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+    .hamburger.active span:nth-child(2){opacity:0}
+    .hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+    .mobile-overlay{
+      position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:999;
+      opacity:0;pointer-events:none;transition:opacity 0.3s;
+    }
+    .mobile-overlay.active{opacity:1;pointer-events:all}
+
+    @media(max-width:900px){
+      .nav-links{
+        position:fixed;top:0;right:-100%;width:min(320px,80vw);height:100vh;
+        background:var(--bg-alt);flex-direction:column;align-items:flex-start;
+        padding:6rem 2.5rem 2rem;gap:0;transition:right 0.35s ease;z-index:1001;
+        box-shadow:-10px 0 40px rgba(0,0,0,0.5);
+      }
+      .nav-links.open{right:0}
+      .nav-links a{font-size:0.9rem;padding:0.9rem 0;width:100%;border-bottom:1px solid var(--border)}
+      .nav-links a::after{display:none}
+      .nav-cta{margin-top:1rem;text-align:center;width:100%}
+      .hamburger{display:flex}
+    }
+
+    /* ==========================================
+       HERO
+    ========================================== */
+    .hero{position:relative;height:100vh;min-height:600px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+    .hero-bg{position:absolute;inset:0;z-index:0}
+    .hero-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(0.35)}
+    .hero-content{position:relative;z-index:2;max-width:750px;padding:0 1.5rem}
+    .hero-overline{font-size:0.8rem;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:var(--accent);margin-bottom:1.25rem;opacity:0;animation:heroFade 1s 0.3s ease forwards}
+    .hero h1{margin-bottom:1.25rem;opacity:0;animation:heroFade 1s 0.5s ease forwards}
+    .hero h1 em{font-style:italic;color:var(--accent)}
+    .hero-sub{font-size:1.1rem;color:var(--text-muted);margin-bottom:2.5rem;max-width:550px;margin-left:auto;margin-right:auto;opacity:0;animation:heroFade 1s 0.7s ease forwards}
+    .hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;opacity:0;animation:heroFade 1s 0.9s ease forwards}
+    .hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:0.5rem;color:var(--text-muted);font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;opacity:0;animation:heroFade 1s 1.2s ease forwards}
+    .hero-scroll .line{width:1px;height:40px;background:linear-gradient(to bottom,var(--accent),transparent);animation:scrollPulse 2s infinite}
+
+    @keyframes heroFade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes scrollPulse{0%,100%{opacity:0.4}50%{opacity:1}}
+
+    /* ==========================================
+       ABOUT
+    ========================================== */
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+    .about-img{position:relative;border-radius:var(--radius);overflow:hidden}
+    .about-img img{width:100%;height:500px;object-fit:cover;border-radius:var(--radius);transition:transform 0.6s ease}
+    .about-img:hover img{transform:scale(1.03)}
+    .about-img .badge{position:absolute;bottom:1.5rem;right:1.5rem;background:var(--accent);color:var(--bg);padding:1rem 1.25rem;text-align:center;border-radius:var(--radius)}
+    .badge-year{display:block;font-family:var(--ff-display);font-size:2rem;font-weight:700;line-height:1}
+    .badge-label{font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;font-weight:600}
+    .about-text p{color:var(--text-muted);margin-bottom:1rem}
+    .about-stats{display:flex;gap:2.5rem;margin-top:2rem;padding-top:2rem;border-top:1px solid var(--border)}
+    .stat-num{font-family:var(--ff-display);font-size:2rem;font-weight:700;color:var(--accent);display:block;line-height:1}
+    .stat-label{font-size:0.8rem;color:var(--text-muted);margin-top:0.25rem}
+
+    @media(max-width:768px){
+      .about-grid{grid-template-columns:1fr;gap:2rem}
+      .about-img img{height:350px}
+      .about-stats{gap:1.5rem;flex-wrap:wrap}
+    }
+
+    /* ==========================================
+       PHILOSOPHY
+    ========================================== */
+    .phil-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem}
+    .phil-card{text-align:center;padding:2.5rem 2rem;border:1px solid var(--border);border-radius:var(--radius);transition:border-color var(--transition),transform var(--transition)}
+    .phil-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+    .phil-icon{font-size:2.5rem;margin-bottom:1.25rem;display:block}
+    .phil-card h3{margin-bottom:0.75rem}
+    .phil-card p{color:var(--text-muted);font-size:0.95rem}
+
+    @media(max-width:768px){.phil-grid{grid-template-columns:1fr}}
+
+    /* ==========================================
+       MENU
+    ========================================== */
+    .menu-tabs{display:flex;justify-content:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:3rem}
+    .menu-tab{
+      font-family:var(--ff-body);font-size:0.8rem;font-weight:600;letter-spacing:0.12em;
+      text-transform:uppercase;padding:0.65rem 1.5rem;background:transparent;
+      border:1px solid var(--border);color:var(--text-muted);cursor:pointer;
+      transition:all var(--transition);border-radius:2px;
+    }
+    .menu-tab:hover{color:var(--text);border-color:var(--text-muted)}
+    .menu-tab.active{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+
+    .menu-panel{display:none}
+    .menu-panel.active{display:block}
+
+    .menu-cat-title{
+      font-family:var(--ff-display);font-size:1.3rem;font-weight:600;
+      color:var(--accent);margin-bottom:1.5rem;padding-bottom:0.75rem;border-bottom:1px solid var(--border);
+    }
+    .menu-cat{margin-bottom:2.5rem}
+    .menu-cat:last-child{margin-bottom:0}
+
+    .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem 3rem}
+    .menu-item{padding:1rem 0;border-bottom:1px solid rgba(255,255,255,0.05)}
+    .menu-item-head{display:flex;justify-content:space-between;align-items:baseline;gap:0.5rem;margin-bottom:0.35rem}
+    .menu-item-name{font-family:var(--ff-display);font-size:1.05rem;font-weight:600;color:var(--text)}
+    .menu-item-price{font-family:var(--ff-display);font-size:1.05rem;color:var(--accent);white-space:nowrap}
+    .menu-item-desc{font-size:0.88rem;color:var(--text-muted);line-height:1.5}
+    .menu-item-tags{margin-top:0.35rem;display:flex;gap:0.4rem;flex-wrap:wrap}
+    .tag{font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;padding:0.2rem 0.5rem;border:1px solid var(--accent-dark);color:var(--accent);border-radius:2px}
+
+    @media(max-width:600px){.menu-grid{grid-template-columns:1fr}}
+
+    /* ==========================================
+       CTA BANNER
+    ========================================== */
+    .cta-banner{background:var(--accent);padding:4rem 0;text-align:center}
+    .cta-banner h2{color:var(--bg);margin-bottom:0.75rem}
+    .cta-banner p{color:rgba(17,17,17,0.7);margin-bottom:2rem;font-size:1.05rem}
+    .cta-banner .btn{border-color:var(--bg);color:var(--bg)}
+    .cta-banner .btn:hover{background:var(--bg);color:var(--accent)}
+
+    /* ==========================================
+       RESERVATIONS
+    ========================================== */
+    .res-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+    .res-info>p{color:var(--text-muted);margin-bottom:2rem}
+    .res-perks{display:flex;flex-direction:column;gap:1rem}
+    .perk{display:flex;gap:1rem;align-items:flex-start}
+    .perk-icon{font-size:1.3rem;flex-shrink:0;margin-top:0.15rem}
+    .perk h4{margin-bottom:0.2rem}
+    .perk p{font-size:0.9rem;color:var(--text-muted)}
+
+    .res-form,.contact-form{background:var(--bg-alt);padding:2.5rem;border-radius:var(--radius);border:1px solid var(--border)}
+    .res-form h3,.contact-form h3{text-align:center;margin-bottom:1.75rem;font-size:1.4rem}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    .form-group{margin-bottom:1.25rem}
+    .form-group label{display:block;font-size:0.78rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.4rem}
+    .form-group input,.form-group select,.form-group textarea{
+      width:100%;padding:0.75rem 1rem;font-family:var(--ff-body);font-size:0.95rem;
+      color:var(--text);background:var(--surface);border:1px solid var(--border);
+      border-radius:3px;transition:border-color var(--transition);outline:none;
+    }
+    .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--accent)}
+    .form-group input.input-error,.form-group select.input-error,.form-group textarea.input-error{border-color:var(--error)}
+    .form-group select{cursor:pointer}
+    .form-group select option{background:var(--surface)}
+    .form-group textarea{resize:vertical;min-height:80px}
+    .form-submit{width:100%;margin-top:0.5rem}
+
+    .form-success{display:none;text-align:center;padding:2rem}
+    .form-success.show{display:block}
+    .form-success h3{color:var(--accent);margin-bottom:0.5rem}
+    .form-success p{color:var(--text-muted)}
+
+    @media(max-width:768px){
+      .res-grid{grid-template-columns:1fr;gap:2.5rem}
+      .form-row{grid-template-columns:1fr}
+    }
+
+    /* ==========================================
+       LOCATIONS
+    ========================================== */
+    .loc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+    .loc-card{background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:border-color var(--transition),transform var(--transition)}
+    .loc-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+    .loc-map{width:100%;height:200px;border:none;filter:grayscale(1) brightness(0.7) contrast(1.1);transition:filter var(--transition)}
+    .loc-card:hover .loc-map{filter:grayscale(0.5) brightness(0.8)}
+    .loc-details{padding:1.5rem}
+    .loc-details h3{margin-bottom:0.75rem;color:var(--accent)}
+    .loc-details p{font-size:0.92rem;color:var(--text-muted);margin-bottom:0.4rem}
+    .loc-details .loc-hours{margin-top:0.75rem;font-size:0.85rem}
+    .loc-details .loc-hours strong{color:var(--text)}
+    .loc-directions{display:inline-block;margin-top:1rem;font-size:0.8rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase}
+
+    @media(max-width:900px){.loc-grid{grid-template-columns:1fr}}
+
+    /* ==========================================
+       GALLERY
+    ========================================== */
+    .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:250px;gap:0.75rem}
+    .gallery-grid .gal-item:first-child{grid-row:span 2}
+    .gal-item{position:relative;overflow:hidden;border-radius:var(--radius);cursor:pointer}
+    .gal-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease}
+    .gal-item:hover img{transform:scale(1.08)}
+    .gal-overlay{
+      position:absolute;inset:0;
+      background:linear-gradient(to top,rgba(0,0,0,0.6) 0%,transparent 50%);
+      display:flex;align-items:flex-end;padding:1.25rem;opacity:0;transition:opacity var(--transition);
+    }
+    .gal-item:hover .gal-overlay{opacity:1}
+    .gal-overlay span{font-family:var(--ff-display);font-size:0.95rem;color:var(--white)}
+
+    @media(max-width:768px){.gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:200px}.gallery-grid .gal-item:first-child{grid-row:span 1}}
+    @media(max-width:480px){.gallery-grid{grid-template-columns:1fr;grid-auto-rows:250px}}
+
+    /* ==========================================
+       LIGHTBOX
+    ========================================== */
+    .lightbox{
+      position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,0.92);
+      display:none;align-items:center;justify-content:center;padding:2rem;
+    }
+    .lightbox.open{display:flex}
+    .lightbox img{max-width:90vw;max-height:85vh;object-fit:contain;border-radius:var(--radius);box-shadow:0 0 60px rgba(0,0,0,0.5)}
+    .lightbox-caption{text-align:center;margin-top:1rem;font-family:var(--ff-display);font-size:1.1rem;color:var(--white)}
+    .lightbox-close{
+      position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;
+      color:var(--white);font-size:2rem;cursor:pointer;transition:color var(--transition);
+      line-height:1;z-index:10;
+    }
+    .lightbox-close:hover{color:var(--accent)}
+    .lightbox-prev,.lightbox-next{
+      position:absolute;top:50%;transform:translateY(-50%);background:none;border:none;
+      color:var(--white);font-size:2.5rem;cursor:pointer;padding:1rem;transition:color var(--transition);
+      line-height:1;z-index:10;
+    }
+    .lightbox-prev{left:1rem}
+    .lightbox-next{right:1rem}
+    .lightbox-prev:hover,.lightbox-next:hover{color:var(--accent)}
+
+    @media(max-width:600px){
+      .lightbox-prev,.lightbox-next{font-size:1.8rem;padding:0.5rem}
+      .lightbox-prev{left:0.25rem}
+      .lightbox-next{right:0.25rem}
+    }
+
+    /* ==========================================
+       TESTIMONIALS
+    ========================================== */
+    .test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+    .test-card{background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius);padding:2rem}
+    .test-stars{color:var(--accent);font-size:0.9rem;margin-bottom:1rem;letter-spacing:0.1em}
+    .test-card blockquote{font-style:italic;color:var(--text-muted);margin-bottom:1.25rem;font-size:0.95rem;line-height:1.6}
+    .test-author{display:flex;align-items:center;gap:0.75rem}
+    .test-avatar{width:40px;height:40px;border-radius:50%;object-fit:cover}
+    .test-name{font-weight:600;font-size:0.9rem;color:var(--text)}
+    .test-source{font-size:0.75rem;color:var(--text-muted)}
+
+    @media(max-width:768px){.test-grid{grid-template-columns:1fr}}
+
+    /* ==========================================
+       CONTACT
+    ========================================== */
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+    .contact-info>p{color:var(--text-muted);margin-bottom:2rem}
+    .contact-methods{display:flex;flex-direction:column;gap:1.25rem}
+    .contact-method{display:flex;gap:1rem;align-items:flex-start}
+    .contact-method-icon{font-size:1.2rem;flex-shrink:0;margin-top:0.1rem;color:var(--accent)}
+    .contact-method h4{margin-bottom:0.15rem;font-size:0.95rem}
+    .contact-method p,.contact-method a{font-size:0.9rem;color:var(--text-muted)}
+    .contact-method a:hover{color:var(--accent)}
+
+    @media(max-width:768px){.contact-grid{grid-template-columns:1fr;gap:2.5rem}}
+
+    /* ==========================================
+       NEWSLETTER
+    ========================================== */
+    .newsletter{background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius);padding:3rem;text-align:center}
+    .newsletter h3{margin-bottom:0.5rem}
+    .newsletter p{color:var(--text-muted);margin-bottom:1.5rem;font-size:0.95rem}
+    .newsletter-form{display:flex;gap:0.75rem;max-width:500px;margin:0 auto}
+    .newsletter-form input{
+      flex:1;padding:0.75rem 1rem;font-family:var(--ff-body);font-size:0.95rem;
+      color:var(--text);background:var(--surface);border:1px solid var(--border);
+      border-radius:3px;outline:none;transition:border-color var(--transition);
+    }
+    .newsletter-form input:focus{border-color:var(--accent)}
+    .newsletter-form .btn{white-space:nowrap}
+    .newsletter-success{display:none;color:var(--accent);font-weight:600;margin-top:1rem}
+    .newsletter-success.show{display:block}
+
+    @media(max-width:500px){.newsletter-form{flex-direction:column}}
+
+    /* ==========================================
+       FOOTER
+    ========================================== */
+    .footer{background:var(--black);padding:4rem 0 1.5rem}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+    .footer-brand{font-family:var(--ff-display);font-size:1.5rem;font-weight:700;margin-bottom:1rem;color:var(--text)}
+    .footer-brand span{color:var(--accent)}
+    .footer-desc{color:var(--text-muted);font-size:0.9rem;margin-bottom:1.5rem;max-width:300px}
+    .social-links{display:flex;gap:0.75rem}
+    .social-link{
+      display:flex;align-items:center;justify-content:center;width:40px;height:40px;
+      border:1px solid var(--border);border-radius:50%;color:var(--text-muted);
+      font-size:0.75rem;font-weight:700;letter-spacing:0.05em;transition:all var(--transition);
+    }
+    .social-link:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+    .footer h4{font-size:0.8rem;font-family:var(--ff-body);font-weight:600;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1.25rem;color:var(--text)}
+    .footer ul li{margin-bottom:0.6rem}
+    .footer ul a{font-size:0.9rem;color:var(--text-muted);cursor:pointer}
+    .footer ul a:hover{color:var(--accent)}
+    .footer-bottom{border-top:1px solid var(--border);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+    .footer-bottom p{font-size:0.8rem;color:var(--text-muted)}
+    .footer-legal{display:flex;gap:1.5rem}
+    .footer-legal a{font-size:0.8rem;color:var(--text-muted);cursor:pointer}
+    .footer-legal a:hover{color:var(--accent)}
+
+    @media(max-width:768px){.footer-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:480px){.footer-grid{grid-template-columns:1fr}.footer-bottom{flex-direction:column;text-align:center}}
+
+    /* ==========================================
+       PAGE MODAL (Extra Pages)
+    ========================================== */
+    .page-modal{
+      position:fixed;inset:0;z-index:10001;background:rgba(0,0,0,0.85);
+      display:none;align-items:flex-start;justify-content:center;padding:2rem;
+      overflow-y:auto;
+    }
+    .page-modal.open{display:flex}
+    .page-modal-inner{
+      background:var(--bg-alt);border:1px solid var(--border);border-radius:var(--radius);
+      max-width:800px;width:100%;padding:3rem;margin:2rem auto;position:relative;
+    }
+    .page-modal-close{
+      position:absolute;top:1rem;right:1.25rem;background:none;border:none;
+      color:var(--text-muted);font-size:1.5rem;cursor:pointer;transition:color var(--transition);line-height:1;
+    }
+    .page-modal-close:hover{color:var(--text)}
+    .page-modal-inner h2{margin-bottom:1.5rem;font-size:2rem}
+    .page-modal-inner h3{margin:2rem 0 0.75rem;font-size:1.2rem;color:var(--accent)}
+    .page-modal-inner p{color:var(--text-muted);margin-bottom:1rem;font-size:0.95rem;line-height:1.8}
+    .page-modal-inner ul{color:var(--text-muted);margin-bottom:1rem;padding-left:1.5rem;list-style:disc}
+    .page-modal-inner ul li{margin-bottom:0.4rem;font-size:0.95rem;line-height:1.7}
+    .page-modal-inner .last-updated{font-size:0.8rem;color:var(--text-muted);margin-top:2rem;padding-top:1rem;border-top:1px solid var(--border)}
+
+    /* ==========================================
+       CAREERS FORM
+    ========================================== */
+    .job-listing{border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:1rem;transition:border-color var(--transition)}
+    .job-listing:hover{border-color:var(--accent)}
+    .job-listing h4{color:var(--accent);margin-bottom:0.25rem}
+    .job-listing p{font-size:0.9rem}
+    .job-meta{display:flex;gap:1.5rem;margin-top:0.5rem;font-size:0.8rem;color:var(--text-muted)}
+
+    /* ==========================================
+       GIFT CARD
+    ========================================== */
+    .gift-options{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin:2rem 0}
+    .gift-card{
+      border:1px solid var(--border);border-radius:var(--radius);padding:2rem;text-align:center;
+      cursor:pointer;transition:all var(--transition);
+    }
+    .gift-card:hover,.gift-card.selected{border-color:var(--accent);background:rgba(201,168,76,0.05)}
+    .gift-card .amount{font-family:var(--ff-display);font-size:2rem;font-weight:700;color:var(--accent)}
+    .gift-card p{font-size:0.85rem;color:var(--text-muted);margin-top:0.25rem}
+    .gift-custom{margin-top:1rem}
+    .gift-custom input{
+      width:100%;padding:0.75rem 1rem;font-family:var(--ff-body);font-size:1.1rem;
+      color:var(--text);background:var(--surface);border:1px solid var(--border);
+      border-radius:3px;text-align:center;outline:none;transition:border-color var(--transition);
+    }
+    .gift-custom input:focus{border-color:var(--accent)}
+    .gift-buy-btn{margin-top:1.5rem;width:100%}
+
+    @media(max-width:600px){.gift-options{grid-template-columns:1fr}}
+
+    /* ==========================================
+       BACK TO TOP
+    ========================================== */
+    .back-to-top{
+      position:fixed;bottom:2rem;right:2rem;z-index:999;
+      width:48px;height:48px;border-radius:50%;background:var(--accent);color:var(--bg);
+      border:none;font-size:1.2rem;cursor:pointer;
+      opacity:0;pointer-events:none;transition:all var(--transition);
+      box-shadow:0 4px 20px rgba(201,168,76,0.3);
+    }
+    .back-to-top.visible{opacity:1;pointer-events:all}
+    .back-to-top:hover{background:var(--accent-hover);transform:translateY(-2px)}
+
+    /* ==========================================
+       LOADING STATES
+    ========================================== */
+    .btn:disabled{opacity:0.6;cursor:not-allowed}
+    .spinner{display:inline-block;width:16px;height:16px;border:2px solid transparent;border-top-color:currentColor;border-radius:50%;animation:spin 0.6s linear infinite;margin-right:0.5rem;vertical-align:middle}
+    @keyframes spin{to{transform:rotate(360deg)}}
+  </style>
+</head>
+
+<body>
+
+<!-- ========== MOBILE OVERLAY ========== -->
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<!-- ========== NAVIGATION ========== -->
+<nav class="nav" id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container nav-inner">
+    <a href="#home" class="nav-brand" aria-label="Ember and Oak home">Ember <span>&amp;</span> Oak</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#locations">Locations</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#reservations" class="nav-cta">Reserve a Table</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <img src="https://picsum.photos/seed/emberhero/1920/1080" alt="Ember and Oak restaurant interior with warm ambient lighting" loading="eager">
+  </div>
+  <div class="hero-content">
+    <p class="hero-overline">Modern American Wood-Fired Cuisine</p>
+    <h1>Where <em>Fire</em> Meets Flavor</h1>
+    <p class="hero-sub">An unforgettable dining experience crafted with passion, premium ingredients, and the timeless art of cooking over open flame.</p>
+    <div class="hero-btns">
+      <a href="#reservations" class="btn btn-filled">Reserve Your Table</a>
+      <a href="#menu" class="btn">Explore the Menu</a>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">
+    <span>Scroll</span>
+    <div class="line"></div>
+  </div>
+</section>
+
+<!-- ========== ABOUT ========== -->
+<section class="section section-dark" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img reveal">
+        <img src="https://picsum.photos/seed/emberchef/800/1000" alt="Head chef preparing a wood-fired dish in the Ember and Oak kitchen" loading="lazy">
+        <div class="badge">
+          <span class="badge-year">2012</span>
+          <span class="badge-label">Established</span>
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <span class="overline">Our Story</span>
+        <h2>A Passion for Fire, A Love for Food</h2>
+        <p>Ember &amp; Oak was born from a simple belief: the best meals come from the purest methods. Founded in 2012 by Chef Marcus Rivera, our restaurant celebrates the primal art of wood-fire cooking elevated to modern fine dining.</p>
+        <p>Every dish we serve tells a story — of locally sourced ingredients, of carefully tended flames, and of a team dedicated to creating moments you'll remember long after the last bite.</p>
+        <p>What started as a single 40-seat dining room has grown into a restaurant group with three locations, each carrying the same commitment to quality, warmth, and genuine hospitality.</p>
+        <div class="about-stats">
+          <div class="stat">
+            <span class="stat-num">12+</span>
+            <span class="stat-label">Years of Excellence</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">3</span>
+            <span class="stat-label">Locations</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">50k+</span>
+            <span class="stat-label">Happy Guests</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PHILOSOPHY ========== -->
+<section class="section section-surface philosophy">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="overline">Our Philosophy</span>
+      <h2>What Sets Us Apart</h2>
+      <p>Three pillars guide everything we do — from the ingredients we source to the way we welcome every guest.</p>
+    </div>
+    <div class="phil-grid">
+      <div class="phil-card reveal">
+        <span class="phil-icon" aria-hidden="true">🔥</span>
+        <h3>Wood-Fired Craft</h3>
+        <p>Every entrée passes through our custom-built oak and hickory grill, unlocking flavors no other method can replicate. Fire is our signature.</p>
+      </div>
+      <div class="phil-card reveal">
+        <span class="phil-icon" aria-hidden="true">🌿</span>
+        <h3>Locally Sourced</h3>
+        <p>We partner with regional farms and purveyors to bring the freshest seasonal ingredients to your plate — often harvested within 48 hours of serving.</p>
+      </div>
+      <div class="phil-card reveal">
+        <span class="phil-icon" aria-hidden="true">✨</span>
+        <h3>Genuine Hospitality</h3>
+        <p>From the moment you walk in, you're family. Our team is trained not just to serve, but to create an experience that feels personal and effortless.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== MENU ========== -->
+<section class="section section-dark" id="menu">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="overline">The Menu</span>
+      <h2>Crafted Over Fire</h2>
+      <p>Seasonal ingredients, bold flavors, and the unmistakable character of wood-fired cooking — explore our full food and drinks menu.</p>
+    </div>
+
+    <div class="menu-tabs reveal" role="tablist" aria-label="Menu categories">
+      <button class="menu-tab active" role="tab" aria-selected="true" aria-controls="panel-food" data-tab="food">Food</button>
+      <button class="menu-tab" role="tab" aria-selected="false" aria-controls="panel-drinks" data-tab="drinks">Drinks</button>
+    </div>
+
+    <!-- FOOD PANEL -->
+    <div class="menu-panel active reveal" id="panel-food" role="tabpanel">
+      <div class="menu-cat">
+        <h3 class="menu-cat-title">Starters</h3>
+        <div class="menu-grid">
+          <div class="menu-item">
+            <div class="menu-item-head"><span class="menu-item-name">Wood-Fired Focaccia</span><span class="menu-item-price">$12</span></div>
+            <p class="menu-item-desc">Rosemary, sea salt, roasted garlic butter</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-head"><span class="menu-item-name">Burrata &amp; Heirloom Tomato</span><span class="menu-item-price">$18</span></div>
+            <p class="menu-item-desc">Basil oil, aged balsamic, grilled bread</p>
+            <div class="menu-item-tags"><span class="tag">Vegetarian</span></div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-head"><span class="menu-item-name">Crispy Calamari</span><span class="menu-item-price">$16</span></div>
+            <p class="menu-item-desc">Charred lemon aioli, pickled peppers</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-head"><span class="menu-item-name">Beef Tartare</span><span class="menu-item-price">$19</span></div>
+            <p class="menu-item-desc">Quail egg, capers, crostini, truffle oil</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-head"><span class="menu-item-name">Roasted Beet Salad</span><span class="menu-item-price">$15</span></div>
+            <p class="menu-item-desc">Whipped goat cheese, candied walnuts, arugula</p>
+            <div class="menu-item-tags"><span class="tag">Vegetarian</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="menu-cat">
+        <h3 class="menu-cat-title">Mains</h3>
+        <div class="menu-grid">
+          <div class="menu-item">
+            <div class="menu-item-head"><span class="menu-item-name">Wood-Fired Ribeye</span><span class="menu-item-price">$52</span></div>
+            <p class="menu-item-desc">14 oz bone-in, herb butter, roasted garlic</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-head"><span class="menu-item-name">Pan-Seared Salmon</span><span class="menu-item-price">$36</span></div>
+            <p class="menu-item-desc">Miso glaze, bok choy, jasmine rice</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-head"><span class="menu-item-name">Braised Short Rib</span><span class="menu-item-price">$42</span></div>
+            <p class="menu-item-desc">Creamy polenta, red wine jus, gremolata</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-head"><span class="menu-item-name">Mushroom Risotto</span><span class="menu-item-price">$28</span></div>
+            <p class="menu-item-desc">Wild mushrooms, truffle oil, parmesan</p>
+            <div class="menu-item-tags"><span class="tag">Vegetarian</span></div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-head"><span class="menu-item-name">Roasted Half Chicken</span><span class="menu-item-price">$32</span></div>
+            <p class="menu-item-desc">Lemon herb, fingerling potatoes, pan jus</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-head"><span class="menu-item-name">Grilled Lamb Chops</span><span class="menu-item-price">$46</span></div>
+            <p class="menu-item-desc">Mint pesto, roasted root vegetables</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-cat">
+        <h3 class="menu-cat-title">Sides</h3>
+        <div class="menu-grid">
+          <div class="menu-item">
+            <div class="menu-item-head"><span class="menu-item-name">Charred Broccolini</span><span class="menu-item-price">$12</span></div>
+            <p class="menu-item-desc">Chili flakes, lemon zest</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-head"><span class="menu-item-name">Truffle Parmesan Fries</span><span class="menu-item-price">$11</span></div>
+            <p class="menu-item-desc">Shaved parmesan, truffle oil, herbs</p>
+            <div class="menu-item-tags"><span class="tag">Vegetarian</span></div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-head"><span class="menu-item-name">Roasted Brussels Sprouts</span><span class="menu-item-price">$13</span></div>
+            <p class="menu-item-desc">Honey glaze, crispy pancetta</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-cat">
+        <h3 class="menu-cat-title">Desserts</h3>
+        <div class="menu-grid">
+          <div class="menu-item">
+            <div class="menu-item-head"><span class="menu-item-name">Crème Brûlée</span><span class="menu-item-price">$14</span></div>
+            <p class="menu-item-desc">Madagascar vanilla, caramelized sugar</p>
+            <div class="menu-item-tags"><span class="tag">Gluten-Free</span></div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-head"><span class="menu-item-name">Chocolate Lava Cake</span><span class="menu-item-price">$15</span></div>
+            <p class="menu-item-desc">Molten center, vanilla bean gelato</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-head"><span class="menu-item-name">Seasonal Sorbet Trio</span><span class="menu-item-price">$12</span></div>
+            <p class="menu-item-desc">Fresh fruit, mint</p>
+            <div class="menu-item-tags"><span class="tag">Vegan</span> <span class="tag">Gluten-Free</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DRINKS PANEL -->
+    <div class="menu-panel reveal" id="panel-drinks" role="tabpanel">
+      <div class="menu-cat">
+        <h3 class="menu-cat-title">Signature Cocktails</h3>
+        <div class="menu-grid">
+          <div class="menu-item">
+            <div class="menu-item-head"><span class="menu-item-name">Ember Old Fashioned</span><span class="menu-item-price">$16</span></div>
+            <p class="menu-item-desc">Bourbon, smoked maple, Angostura bitters</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-head"><span class="menu-item-name">Oak Garden</span><span class="menu-item-price">$15</span></div>
+            <p class="menu-item-desc">Gin, elderflower, cucumber, basil</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-head"><span class="menu-item-name">Smoked Negroni</span><span class="menu-item-price">$17</span></div>
+            <p class="menu-item-desc">Gin, Campari, sweet vermouth, applewood smoke</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-head"><span class="menu-item-name">Spiced Pear Mule</span><span class="menu-item-price">$15</span></div>
+            <p class="menu-item-desc">Vodka, ginger beer, spiced pear, lime</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-cat">
+        <h3 class="menu-cat-title">Wine Selection</h3>
+        <div class="menu-grid">
+          <div class="menu-item">
+            <div class="menu-item-head"><span class="menu-item-name">Cabernet Sauvignon, Napa '21</span><span class="menu-item-price">$18 / $72</span></div>
+            <p class="menu-item-desc">Full-bodied, dark fruit, subtle oak</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-head"><span class="menu-item-name">Pinot Noir, Willamette '22</span><span class="menu-item-price">$16 / $64</span></div>
+            <p class="menu-item-desc">Silky, cherry, earthy undertones</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-head"><span class="menu-item-name">Chardonnay, Sonoma '22</span><span class="menu-item-price">$15 / $60</span></div>
+            <p class="menu-item-desc">Crisp apple, vanilla, balanced acidity</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-head"><span class="menu-item-name">Sauvignon Blanc, Marlborough '23</span><span class="menu-item-price">$14 / $56</span></div>
+            <p class="menu-item-desc">Bright citrus, tropical notes, refreshing</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-head"><span class="menu-item-name">Prosecco, Veneto</span><span class="menu-item-price">$12 / $48</span></div>
+            <p class="menu-item-desc">Light, floral, fine bubbles</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-cat">
+        <h3 class="menu-cat-title">Craft Beer</h3>
+        <div class="menu-grid">
+          <div class="menu-item">
+            <div class="menu-item-head"><span class="menu-item-name">Ember House Lager</span><span class="menu-item-price">$8</span></div>
+            <p class="menu-item-desc">Crisp, clean, brewed exclusively for us</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-head"><span class="menu-item-name">IPA, Rotating Local</span><span class="menu-item-price">$9</span></div>
+            <p class="menu-item-desc">Ask your server for today's selection</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-head"><span class="menu-item-name">Seasonal Stout</span><span class="menu-item-price">$9</span></div>
+            <p class="menu-item-desc">Rich, roasted malt, chocolate notes</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-cat">
+        <h3 class="menu-cat-title">Non-Alcoholic</h3>
+        <div class="menu-grid">
+          <div class="menu-item">
+            <div class="menu-item-head"><span class="menu-item-name">Ember Lemonade</span><span class="menu-item-price">$7</span></div>
+            <p class="menu-item-desc">Fresh-squeezed, honey, thyme</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-head"><span class="menu-item-name">Sparkling Water</span><span class="menu-item-price">$5</span></div>
+            <p class="menu-item-desc">San Pellegrino, 750ml</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-head"><span class="menu-item-name">Espresso / Americano</span><span class="menu-item-price">$5</span></div>
+            <p class="menu-item-desc">Locally roasted, single origin</p>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-head"><span class="menu-item-name">Hot Tea Selection</span><span class="menu-item-price">$5</span></div>
+            <p class="menu-item-desc">Earl Grey, chamomile, jasmine green</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA BANNER ========== -->
+<div class="cta-banner">
+  <div class="container">
+    <h2>Ready for an Unforgettable Evening?</h2>
+    <p>Reserve your table now and let us take care of the rest.</p>
+    <a href="#reservations" class="btn">Book Your Reservation</a>
+  </div>
+</div>
+
+<!-- ========== RESERVATIONS ========== -->
+<section class="section section-dark" id="reservations">
+  <div class="container">
+    <div class="res-grid">
+      <div class="res-info reveal">
+        <span class="overline">Reservations</span>
+        <h2>Book Your Table</h2>
+        <p>Whether it's a romantic dinner, a family celebration, or a night out with friends, we'll make it special. Reserve online in seconds.</p>
+        <div class="res-perks">
+          <div class="perk">
+            <span class="perk-icon" aria-hidden="true">⚡</span>
+            <div><h4>Instant Confirmation</h4><p>Receive a confirmation email within minutes of booking.</p></div>
+          </div>
+          <div class="perk">
+            <span class="perk-icon" aria-hidden="true">🎉</span>
+            <div><h4>Special Occasions</h4><p>Let us know about birthdays or anniversaries — we'll add a personal touch.</p></div>
+          </div>
+          <div class="perk">
+            <span class="perk-icon" aria-hidden="true">🍽️</span>
+            <div><h4>Private Dining</h4><p>Groups of 10+? Ask about our <a href="#" data-page="private-events">private dining room</a> and custom menus.</p></div>
+          </div>
+          <div class="perk">
+            <span class="perk-icon" aria-hidden="true">📞</span>
+            <div><h4>Prefer to Call?</h4><p>Reach us at <strong style="color:var(--text)">(212) 555-0142</strong> — we're happy to help.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="res-form reveal" id="reservationFormWrap">
+        <h3>Make a Reservation</h3>
+        <form id="reservationForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="resName">Full Name *</label>
+              <input type="text" id="resName" name="name" required placeholder="John Smith" autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label for="resEmail">Email *</label>
+              <input type="email" id="resEmail" name="email" required placeholder="john@example.com" autocomplete="email">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="resPhone">Phone *</label>
+              <input type="tel" id="resPhone" name="phone" required placeholder="(212) 555-0100" autocomplete="tel">
+            </div>
+            <div class="form-group">
+              <label for="resGuests">Party Size *</label>
+              <select id="resGuests" name="guests" required>
+                <option value="">Select guests</option>
+                <option value="1">1 Guest</option><option value="2">2 Guests</option>
+                <option value="3">3 Guests</option><option value="4">4 Guests</option>
+                <option value="5">5 Guests</option><option value="6">6 Guests</option>
+                <option value="7">7 Guests</option><option value="8">8 Guests</option>
+                <option value="9">9 Guests</option><option value="10+">10+ Guests</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="resDate">Date *</label>
+              <input type="date" id="resDate" name="date" required>
+            </div>
+            <div class="form-group">
+              <label for="resTime">Time *</label>
+              <select id="resTime" name="time" required>
+                <option value="">Select time</option>
+                <option value="17:00">5:00 PM</option><option value="17:30">5:30 PM</option>
+                <option value="18:00">6:00 PM</option><option value="18:30">6:30 PM</option>
+                <option value="19:00">7:00 PM</option><option value="19:30">7:30 PM</option>
+                <option value="20:00">8:00 PM</option><option value="20:30">8:30 PM</option>
+                <option value="21:00">9:00 PM</option><option value="21:30">9:30 PM</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="resLocation">Location *</label>
+            <select id="resLocation" name="location" required>
+              <option value="">Select location</option>
+              <option value="downtown">Downtown — 142 West 49th St</option>
+              <option value="brooklyn">Brooklyn — 285 Wythe Ave</option>
+              <option value="uptown">Uptown — 89 East 82nd St</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="resNotes">Special Requests</label>
+            <textarea id="resNotes" name="notes" rows="3" placeholder="Allergies, celebrations, seating preferences..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-filled form-submit" id="resSubmitBtn">Confirm Reservation</button>
+        </form>
+        <div class="form-success" id="resSuccess">
+          <h3>Reservation Confirmed!</h3>
+          <p>Thank you! A confirmation email has been sent to your inbox.<br>We look forward to seeing you at Ember &amp; Oak.</p>
+          <button class="btn btn-sm" style="margin-top:1rem" onclick="resetForm('reservationForm','resSuccess','resSubmitBtn','Confirm Reservation')">Make Another Reservation</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== LOCATIONS ========== -->
+<section class="section section-surface" id="locations">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="overline">Find Us</span>
+      <h2>Our Locations</h2>
+      <p>Three distinct spaces, one shared commitment to exceptional dining.</p>
+    </div>
+    <div class="loc-grid">
+      <div class="loc-card reveal">
+        <iframe class="loc-map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.2!2d-73.9845!3d40.7580!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0!2s!5e0!3m2!1sen!2sus!4v1" title="Downtown location map" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="loc-details">
+          <h3>Downtown</h3>
+          <p>142 West 49th Street</p>
+          <p>New York, NY 10020</p>
+          <p><a href="tel:+12125550142">(212) 555-0142</a></p>
+          <div class="loc-hours">
+            <p><strong>Mon–Thu:</strong> 5:00 PM – 10:00 PM</p>
+            <p><strong>Fri–Sat:</strong> 5:00 PM – 11:00 PM</p>
+            <p><strong>Sun:</strong> 4:00 PM – 9:00 PM</p>
+          </div>
+          <a href="https://maps.google.com/?q=142+West+49th+Street+New+York+NY" target="_blank" rel="noopener" class="loc-directions">Get Directions →</a>
+        </div>
+      </div>
+      <div class="loc-card reveal">
+        <iframe class="loc-map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3024.5!2d-73.9634!3d40.7142!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0!2s!5e0!3m2!1sen!2sus!4v1" title="Brooklyn location map" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="loc-details">
+          <h3>Brooklyn</h3>
+          <p>285 Wythe Avenue</p>
+          <p>Brooklyn, NY 11249</p>
+          <p><a href="tel:+17185550198">(718) 555-0198</a></p>
+          <div class="loc-hours">
+            <p><strong>Mon–Thu:</strong> 5:00 PM – 10:00 PM</p>
+            <p><strong>Fri–Sat:</strong> 5:00 PM – 11:30 PM</p>
+            <p><strong>Sun:</strong> 4:00 PM – 9:00 PM</p>
+          </div>
+          <a href="https://maps.google.com/?q=285+Wythe+Avenue+Brooklyn+NY" target="_blank" rel="noopener" class="loc-directions">Get Directions →</a>
+        </div>
+      </div>
+      <div class="loc-card reveal">
+        <iframe class="loc-map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3020.1!2d-73.9565!3d40.7795!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0!2s!5e0!3m2!1sen!2sus!4v1" title="Uptown location map" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="loc-details">
+          <h3>Uptown</h3>
+          <p>89 East 82nd Street</p>
+          <p>New York, NY 10028</p>
+          <p><a href="tel:+12125550267">(212) 555-0267</a></p>
+          <div class="loc-hours">
+            <p><strong>Mon–Thu:</strong> 5:00 PM – 10:00 PM</p>
+            <p><strong>Fri–Sat:</strong> 5:00 PM – 11:00 PM</p>
+            <p><strong>Sun:</strong> 4:00 PM – 9:00 PM</p>
+          </div>
+          <a href="https://maps.google.com/?q=89+East+82nd+Street+New+York+NY" target="_blank" rel="noopener" class="loc-directions">Get Directions →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== GALLERY ========== -->
+<section class="section section-dark" id="gallery">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="overline">Gallery</span>
+      <h2>A Taste of the Experience</h2>
+      <p>Step inside Ember &amp; Oak — from our open kitchen to your beautifully plated dish.</p>
+    </div>
+    <div class="gallery-grid reveal" id="galleryGrid">
+      <div class="gal-item" data-index="0">
+        <img src="https://picsum.photos/seed/embergal1/800/600" alt="Ember and Oak signature ribeye steak" loading="lazy">
+        <div class="gal-overlay"><span>Wood-Fired Ribeye</span></div>
+      </div>
+      <div class="gal-item" data-index="1">
+        <img src="https://picsum.photos/seed/embergal2/600/400" alt="Elegant dining room with warm candlelight" loading="lazy">
+        <div class="gal-overlay"><span>Main Dining Room</span></div>
+      </div>
+      <div class="gal-item" data-index="2">
+        <img src="https://picsum.photos/seed/embergal3/600/400" alt="Artisan cocktail being prepared at the bar" loading="lazy">
+        <div class="gal-overlay"><span>Craft Cocktails</span></div>
+      </div>
+      <div class="gal-item" data-index="3">
+        <img src="https://picsum.photos/seed/embergal4/600/400" alt="Fresh seasonal salad with heirloom tomatoes" loading="lazy">
+        <div class="gal-overlay"><span>Seasonal Ingredients</span></div>
+      </div>
+      <div class="gal-item" data-index="4">
+        <img src="https://picsum.photos/seed/embergal5/600/400" alt="Chef plating a dish in the open kitchen" loading="lazy">
+        <div class="gal-overlay"><span>Chef's Table</span></div>
+      </div>
+      <div class="gal-item" data-index="5">
+        <img src="https://picsum.photos/seed/embergal6/600/400" alt="Chocolate lava cake dessert" loading="lazy">
+        <div class="gal-overlay"><span>Chocolate Lava Cake</span></div>
+      </div>
+      <div class="gal-item" data-index="6">
+        <img src="https://picsum.photos/seed/embergal7/600/400" alt="Outdoor patio seating at Brooklyn location" loading="lazy">
+        <div class="gal-overlay"><span>Brooklyn Patio</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== LIGHTBOX ========== -->
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Image viewer" aria-modal="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close image viewer">&times;</button>
+  <button class="lightbox-prev" id="lightboxPrev" aria-label="Previous image">&#8249;</button>
+  <button class="lightbox-next" id="lightboxNext" aria-label="Next image">&#8250;</button>
+  <div style="text-align:center">
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+</div>
+
+<!-- ========== TESTIMONIALS ========== -->
+<section class="section section-surface">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="overline">Reviews</span>
+      <h2>What Our Guests Say</h2>
+    </div>
+    <div class="test-grid">
+      <div class="test-card reveal">
+        <div class="test-stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>"The ribeye was hands-down the best steak I've ever had. The smoky flavor, the perfect char — absolutely incredible. We've been back three times since."</blockquote>
+        <div class="test-author">
+          <img class="test-avatar" src="https://picsum.photos/seed/avatar1/80/80" alt="Sarah M. profile photo" loading="lazy">
+          <div><div class="test-name">Sarah M.</div><div class="test-source">Google Review</div></div>
+        </div>
+      </div>
+      <div class="test-card reveal">
+        <div class="test-stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>"We celebrated our anniversary here and the team made it so special. The ambiance, the food, the cocktails — everything was flawless."</blockquote>
+        <div class="test-author">
+          <img class="test-avatar" src="https://picsum.photos/seed/avatar2/80/80" alt="James and Lisa R. profile photo" loading="lazy">
+          <div><div class="test-name">James &amp; Lisa R.</div><div class="test-source">OpenTable Review</div></div>
+        </div>
+      </div>
+      <div class="test-card reveal">
+        <div class="test-stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>"From the moment we walked in, we felt welcome. The staff remembered our names, the sommelier paired our wines perfectly, and the short rib was divine."</blockquote>
+        <div class="test-author">
+          <img class="test-avatar" src="https://picsum.photos/seed/avatar3/80/80" alt="David K. profile photo" loading="lazy">
+          <div><div class="test-name">David K.</div><div class="test-source">Yelp Review</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== NEWSLETTER ========== -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="newsletter reveal">
+      <h3>Stay in the Loop</h3>
+      <p>Get exclusive offers, seasonal menu updates, and event invitations delivered to your inbox.</p>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" placeholder="Enter your email address" required aria-label="Email address">
+        <button type="submit" class="btn btn-filled btn-sm">Subscribe</button>
+      </form>
+      <div class="newsletter-success" id="newsletterSuccess">Thank you for subscribing! Check your inbox for a welcome surprise.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section class="section section-surface" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <span class="overline">Get in Touch</span>
+        <h2>We'd Love to Hear From You</h2>
+        <p>Have a question, feedback, or a special request? Our team is here to help make your experience perfect.</p>
+        <div class="contact-methods">
+          <div class="contact-method">
+            <span class="contact-method-icon" aria-hidden="true">📍</span>
+            <div><h4>Main Office</h4><p>142 West 49th Street, New York, NY 10020</p></div>
+          </div>
+          <div class="contact-method">
+            <span class="contact-method-icon" aria-hidden="true">📞</span>
+            <div><h4>Phone</h4><a href="tel:+12125550142">(212) 555-0142</a></div>
+          </div>
+          <div class="contact-method">
+            <span class="contact-method-icon" aria-hidden="true">✉️</span>
+            <div><h4>Email</h4><a href="mailto:hello@emberandoak.com">hello@emberandoak.com</a></div>
+          </div>
+          <div class="contact-method">
+            <span class="contact-method-icon" aria-hidden="true">🕐</span>
+            <div><h4>Hours</h4><p>Mon–Thu: 5 PM – 10 PM<br>Fri–Sat: 5 PM – 11 PM<br>Sun: 4 PM – 9 PM</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form reveal" id="contactFormWrap">
+        <h3>Send Us a Message</h3>
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="conName">Name *</label>
+              <input type="text" id="conName" name="name" required placeholder="Your name" autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label for="conEmail">Email *</label>
+              <input type="email" id="conEmail" name="email" required placeholder="you@example.com" autocomplete="email">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="conSubject">Subject</label>
+            <select id="conSubject" name="subject">
+              <option value="">Select a topic</option>
+              <option value="general">General Inquiry</option>
+              <option value="feedback">Feedback</option>
+              <option value="private">Private Dining</option>
+              <option value="catering">Catering</option>
+              <option value="careers">Careers</option>
+              <option value="press">Press &amp; Media</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="conMessage">Message *</label>
+            <textarea id="conMessage" name="message" rows="5" required placeholder="How can we help?"></textarea>
+          </div>
+          <button type="submit" class="btn btn-filled form-submit" id="conSubmitBtn">Send Message</button>
+        </form>
+        <div class="form-success" id="conSuccess">
+          <h3>Message Sent!</h3>
+          <p>Thank you for reaching out. We'll get back to you within 24 hours.</p>
+          <button class="btn btn-sm" style="margin-top:1rem" onclick="resetForm('contactForm','conSuccess','conSubmitBtn','Send Message')">Send Another Message</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Ember <span>&amp;</span> Oak</div>
+        <p class="footer-desc">Modern American wood-fired cuisine. Three locations across New York City, each offering an unforgettable dining experience.</p>
+        <div class="social-links">
+          <a href="https://instagram.com" class="social-link" aria-label="Instagram" target="_blank" rel="noopener noreferrer">IG</a>
+          <a href="https://facebook.com" class="social-link" aria-label="Facebook" target="_blank" rel="noopener noreferrer">FB</a>
+          <a href="https://tiktok.com" class="social-link" aria-label="TikTok" target="_blank" rel="noopener noreferrer">TK</a>
+          <a href="https://twitter.com" class="social-link" aria-label="X Twitter" target="_blank" rel="noopener noreferrer">X</a>
+        </div>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#menu">Food Menu</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <ul>
+          <li><a href="#locations">Locations</a></li>
+          <li><a href="#reservations">Reservations</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="#" data-page="gift-cards">Gift Cards</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Info</h4>
+        <ul>
+          <li><a href="#" data-page="private-events">Private Events</a></li>
+          <li><a href="#" data-page="careers">Careers</a></li>
+          <li><a href="#" data-page="press">Press</a></li>
+          <li><a href="#" data-page="accessibility">Accessibility</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Ember &amp; Oak Restaurant Group. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="#" data-page="privacy">Privacy Policy</a>
+        <a href="#" data-page="terms">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ========== BACK TO TOP ========== -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+<!-- ========== PAGE MODALS ========== -->
+
+<!-- Privacy Policy -->
+<div class="page-modal" id="page-privacy" role="dialog" aria-modal="true" aria-label="Privacy Policy">
+  <div class="page-modal-inner">
+    <button class="page-modal-close" aria-label="Close">&times;</button>
+    <h2>Privacy Policy</h2>
+    <p class="last-updated">Last updated: January 15, 2025</p>
+    <h3>1. Information We Collect</h3>
+    <p>When you make a reservation, purchase a gift card, or contact us, we collect personal information including your name, email address, phone number, and any special requests you provide. We also collect non-personal data such as browser type, device information, and pages visited through cookies and analytics tools.</p>
+    <h3>2. How We Use Your Information</h3>
+    <p>We use your information to process reservations, send confirmation emails, respond to inquiries, improve our website and services, and — with your consent — send promotional offers and event invitations. We never sell your personal data to third parties.</p>
+    <h3>3. Cookies</h3>
+    <p>Our website uses cookies to enhance your browsing experience, remember your preferences, and analyze site traffic. You can manage cookie preferences through your browser settings. Disabling cookies may affect some site functionality.</p>
+    <h3>4. Data Security</h3>
+    <p>We implement industry-standard security measures including SSL encryption, secure servers, and regular security audits to protect your personal information. However, no method of electronic transmission is 100% secure.</p>
+    <h3>5. Third-Party Services</h3>
+    <p>We use third-party services for reservations (OpenTable), payment processing, email marketing, and analytics. These services have their own privacy policies and we encourage you to review them.</p>
+    <h3>6. Your Rights</h3>
+    <p>You have the right to access, correct, or delete your personal data at any time. To exercise these rights, contact us at <a href="mailto:privacy@emberandoak.com">privacy@emberandoak.com</a>.</p>
+    <h3>7. Children's Privacy</h3>
+    <p>Our website is not intended for children under 13. We do not knowingly collect personal information from children under 13.</p>
+    <h3>8. Changes to This Policy</h3>
+    <p>We may update this privacy policy from time to time. Changes will be posted on this page with an updated revision date.</p>
+    <h3>9. Contact Us</h3>
+    <p>If you have questions about this privacy policy, please contact us at <a href="mailto:privacy@emberandoak.com">privacy@emberandoak.com</a> or call (212) 555-0142.</p>
+  </div>
+</div>
+
+<!-- Terms of Service -->
+<div class="page-modal" id="page-terms" role="dialog" aria-modal="true" aria-label="Terms of Service">
+  <div class="page-modal-inner">
+    <button class="page-modal-close" aria-label="Close">&times;</button>
+    <h2>Terms of Service</h2>
+    <p class="last-updated">Last updated: January 15, 2025</p>
+    <h3>1. Acceptance of Terms</h3>
+    <p>By accessing and using the Ember &amp; Oak website, you agree to be bound by these terms of service. If you do not agree with any part of these terms, please do not use our website.</p>
+    <h3>2. Reservations</h3>
+    <p>All reservations are subject to availability. We reserve the right to cancel or modify reservations due to unforeseen circumstances. Cancellations must be made at least 4 hours in advance. Repeated no-shows may result in reservation restrictions.</p>
+    <h3>3. Gift Cards</h3>
+    <p>Gift cards are non-refundable and cannot be exchanged for cash. Lost or stolen cards cannot be replaced. Gift cards do not expire and have no dormancy fees. They are redeemable at all Ember &amp; Oak locations.</p>
+    <h3>4. Intellectual Property</h3>
+    <p>All content on this website — including text, images, logos, and design — is the property of Ember &amp; Oak Restaurant Group and is protected by copyright law. Unauthorized reproduction is prohibited.</p>
+    <h3>5. Limitation of Liability</h3>
+    <p>Ember &amp; Oak is not liable for any indirect, incidental, or consequential damages arising from your use of this website or dining at our restaurants.</p>
+    <h3>6. Food Allergies</h3>
+    <p>While we take food allergies seriously and accommodate requests to the best of our ability, our kitchen handles all major allergens. We cannot guarantee a completely allergen-free environment.</p>
+    <h3>7. Governing Law</h3>
+    <p>These terms are governed by the laws of the State of New York. Any disputes shall be resolved in the courts of New York County.</p>
+    <h3>8. Contact</h3>
+    <p>Questions about these terms? Email us at <a href="mailto:legal@emberandoak.com">legal@emberandoak.com</a>.</p>
+  </div>
+</div>
+
+<!-- Gift Cards -->
+<div class="page-modal" id="page-gift-cards" role="dialog" aria-modal="true" aria-label="Gift Cards">
+  <div class="page-modal-inner">
+    <button class="page-modal-close" aria-label="Close">&times;</button>
+    <h2>Gift Cards</h2>
+    <p>Give the gift of an unforgettable dining experience. Ember &amp; Oak gift cards are perfect for birthdays, holidays, thank-you gifts, or any occasion worth celebrating.</p>
+    <div class="gift-options" id="giftOptions">
+      <div class="gift-card" data-amount="50">
+        <div class="amount">$50</div>
+        <p>Perfect for a starter course</p>
+      </div>
+      <div class="gift-card selected" data-amount="100">
+        <div class="amount">$100</div>
+        <p>A complete dinner for two</p>
+      </div>
+      <div class="gift-card" data-amount="200">
+        <div class="amount">$200</div>
+        <p>The full Ember &amp; Oak experience</p>
+      </div>
+    </div>
+    <div class="gift-custom">
+      <label for="giftCustom" style="display:block;font-size:0.8rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.4rem">Or enter a custom amount</label>
+      <input type="number" id="giftCustom" placeholder="Enter amount ($25 – $1,000)" min="25" max="1000">
+    </div>
+    <button class="btn btn-filled gift-buy-btn" id="giftBuyBtn">Purchase Gift Card — $100</button>
+    <div class="form-success" id="giftSuccess" style="margin-top:1rem">
+      <h3>Gift Card Purchased!</h3>
+      <p>A digital gift card will be emailed to you within minutes. You can forward it to the recipient or print it out.</p>
+    </div>
+    <h3 style="margin-top:2rem">How It Works</h3>
+    <ul>
+      <li>Choose a preset amount or enter a custom value between $25 and $1,000</li>
+      <li>Complete your purchase and receive a digital gift card via email</li>
+      <li>The recipient can redeem it at any Ember &amp; Oak location</li>
+      <li>Gift cards never expire and have no hidden fees</li>
+    </ul>
+    <h3>Terms</h3>
+    <p>Gift cards are non-refundable and cannot be exchanged for cash. Lost or stolen cards cannot be replaced. Redeemable for food and beverages at all Ember &amp; Oak locations. Gratuity not included.</p>
+  </div>
+</div>
+
+<!-- Private Events -->
+<div class="page-modal" id="page-private-events" role="dialog" aria-modal="true" aria-label="Private Events">
+  <div class="page-modal-inner">
+    <button class="page-modal-close" aria-label="Close">&times;</button>
+    <h2>Private Events &amp; Catering</h2>
+    <p>Host your next celebration at Ember &amp; Oak. Our private dining rooms and custom catering packages make every event unforgettable.</p>
+    <h3>Our Spaces</h3>
+    <ul>
+      <li><strong>The Oak Room</strong> (Downtown) — Up to 40 guests. Elegant wood-paneled space with a private bar and dedicated service team.</li>
+      <li><strong>The Terrace</strong> (Brooklyn) — Up to 60 guests. Open-air rooftop with skyline views, string lights, and a retractable awning.</li>
+      <li><strong>The Cellar</strong> (Uptown) — Up to 20 guests. Intimate wine cellar setting perfect for rehearsal dinners and milestone celebrations.</li>
+    </ul>
+    <h3>Event Types</h3>
+    <ul>
+      <li>Corporate dinners and team celebrations</li>
+      <li>Birthday and anniversary parties</li>
+      <li>Rehearsal dinners and engagement parties</li>
+      <li>Holiday gatherings</li>
+      <li>Product launches and media events</li>
+      <li>Wine pairing dinners and chef's table experiences</li>
+    </ul>
+    <h3>What's Included</h3>
+    <p>Every private event package includes a dedicated event coordinator, custom menu planning with Chef Marcus Rivera, premium table settings, ambient lighting, and a personalized experience from start to finish.</p>
+    <h3>Get Started</h3>
+    <p>Ready to plan your event? Contact our events team at <a href="mailto:events@emberandoak.com">events@emberandoak.com</a> or call <a href="tel:+12125550142">(212) 555-0142 ext. 3</a>. We recommend booking at least 4 weeks in advance for weekend dates.</p>
+  </div>
+</div>
+
+<!-- Careers -->
+<div class="page-modal" id="page-careers" role="dialog" aria-modal="true" aria-label="Careers">
+  <div class="page-modal-inner">
+    <button class="page-modal-close" aria-label="Close">&times;</button>
+    <h2>Join Our Team</h2>
+    <p>At Ember &amp; Oak, we believe great restaurants are built by great people. We're always looking for passionate, dedicated individuals who share our love for food and hospitality.</p>
+    <h3>Current Openings</h3>
+    <div class="job-listing">
+      <h4>Head Bartender</h4>
+      <p>Lead our cocktail program and mentor a team of talented bartenders. Must have 3+ years of craft cocktail experience.</p>
+      <div class="job-meta"><span>📍 Downtown</span><span>🕐 Full-Time</span><span>💰 $65k–$80k + tips</span></div>
+    </div>
+    <div class="job-listing">
+      <h4>Sous Chef</h4>
+      <p>Work alongside Chef Marcus Rivera to execute our wood-fired menu. Culinary degree preferred, 5+ years fine dining experience required.</p>
+      <div class="job-meta"><span>📍 Brooklyn</span><span>🕐 Full-Time</span><span>💰 $70k–$85k</span></div>
+    </div>
+    <div class="job-listing">
+      <h4>Server</h4>
+      <p>Deliver exceptional dining experiences with warmth and professionalism. Fine dining experience preferred but not required — we'll train the right person.</p>
+      <div class="job-meta"><span>📍 All Locations</span><span>🕐 Full / Part-Time</span><span>💰 $18/hr + tips</span></div>
+    </div>
+    <div class="job-listing">
+      <h4>Host / Hostess</h4>
+      <p>Be the first impression of Ember &amp; Oak. Manage reservations, greet guests, and ensure smooth seating flow during service.</p>
+      <div class="job-meta"><span>📍 Uptown</span><span>🕐 Part-Time</span><span>💰 $17/hr</span></div>
+    </div>
+    <h3>Why Work With Us?</h3>
+    <ul>
+      <li>Competitive pay with performance bonuses</li>
+      <li>Health, dental, and vision insurance for full-time employees</li>
+      <li>Complimentary staff meals every shift</li>
+      <li>Professional development and culinary education support</li>
+      <li>A respectful, team-first culture</li>
+    </ul>
+    <h3>Apply</h3>
+    <p>Send your resume and a brief cover letter to <a href="mailto:careers@emberandoak.com">careers@emberandoak.com</a>. Please include the position and location you're applying for in the subject line.</p>
+  </div>
+</div>
+
+<!-- Press -->
+<div class="page-modal" id="page-press" role="dialog" aria-modal="true" aria-label="Press">
+  <div class="page-modal-inner">
+    <button class="page-modal-close" aria-label="Close">&times;</button>
+    <h2>Press &amp; Media</h2>
+    <p>Thank you for your interest in Ember &amp; Oak. We're happy to assist with media inquiries, interviews, photography, and press kits.</p>
+    <h3>Recent Coverage</h3>
+    <ul>
+      <li><strong>The New York Times</strong> — "Ember &amp; Oak Redefines Wood-Fired Dining in NYC" (2024)</li>
+      <li><strong>Bon Appétit</strong> — "The 50 Best New Restaurants in America" — Featured (2023)</li>
+      <li><strong>Eater NY</strong> — "Why Ember &amp; Oak's Brooklyn Location Is a Must-Visit" (2024)</li>
+      <li><strong>Food &amp; Wine</strong> — "Chef Marcus Rivera on the Art of Fire" — Interview (2023)</li>
+      <li><strong>Michelin Guide</strong> — Bib Gourmand, Downtown Location (2023, 2024)</li>
+    </ul>
+    <h3>Awards</h3>
+    <ul>
+      <li>Michelin Bib Gourmand — 2023, 2024</li>
+      <li>James Beard Award Semifinalist, Best Chef — Marcus Rivera (2024)</li>
+      <li>OpenTable Diners' Choice — Top 100 Restaurants in America (2024)</li>
+      <li>Wine Spectator Award of Excellence (2023, 2024)</li>
+    </ul>
+    <h3>Press Contact</h3>
+    <p>For press inquiries, interviews, hi-res images, or to schedule a visit, contact:</p>
+    <p><strong>Sarah Chen</strong>, Director of Communications<br>
+    <a href="mailto:press@emberandoak.com">press@emberandoak.com</a><br>
+    (212) 555-0142 ext. 5</p>
+    <h3>Brand Assets</h3>
+    <p>Hi-resolution logos, brand guidelines, and photography are available upon request. Please email our press team for access.</p>
+  </div>
+</div>
+
+<!-- Accessibility -->
+<div class="page-modal" id="page-accessibility" role="dialog" aria-modal="true" aria-label="Accessibility">
+  <div class="page-modal-inner">
+    <button class="page-modal-close" aria-label="Close">&times;</button>
+    <h2>Accessibility</h2>
+    <p>Ember &amp; Oak is committed to ensuring that our website and restaurants are accessible to all guests, including those with disabilities.</p>
+    <h3>Website Accessibility</h3>
+    <p>We strive to conform to the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA. Our website includes:</p>
+    <ul>
+      <li>Semantic HTML structure with proper heading hierarchy</li>
+      <li>Alt text for all images</li>
+      <li>Keyboard-navigable menus, forms, and interactive elements</li>
+      <li>Sufficient color contrast ratios</li>
+      <li>ARIA labels and roles for screen reader compatibility</li>
+      <li>Responsive design that works across all devices and screen sizes</li>
+    </ul>
+    <h3>Restaurant Accessibility</h3>
+    <ul>
+      <li>All three locations are wheelchair accessible with ramp entries</li>
+      <li>Accessible restrooms available at every location</li>
+      <li>Service animals welcome</li>
+      <li>Large-print menus available upon request</li>
+      <li>Staff trained in accessibility awareness</li>
+    </ul>
+    <h3>Feedback</h3>
+    <p>If you encounter any accessibility barriers on our website or at our restaurants, please let us know. We take feedback seriously and will work to address any issues promptly.</p>
+    <p>Contact us at <a href="mailto:accessibility@emberandoak.com">accessibility@emberandoak.com</a> or call <a href="tel:+12125550142">(212) 555-0142</a>.</p>
+  </div>
+</div>
+
+
+<!-- ==========================================
+     JAVASCRIPT
+========================================== -->
+<script>
+(function(){
+  'use strict';
+
+  /* ==========================================
+     HELPERS
+  ========================================== */
+  var $ = function(sel,ctx){return(ctx||document).querySelector(sel)};
+  var $$ = function(sel,ctx){return Array.from((ctx||document).querySelectorAll(sel))};
+
+  /* ==========================================
+     NAVBAR — scroll effect
+  ========================================== */
+  var navbar=$('#navbar');
+  window.addEventListener('scroll',function(){
+    navbar.classList.toggle('scrolled',window.scrollY>60);
+  },{passive:true});
+
+  /* ==========================================
+     MOBILE MENU
+  ========================================== */
+  var hamburger=$('#hamburger');
+  var navLinks=$('#navLinks');
+  var overlay=$('#mobileOverlay');
+
+  function openMenu(){
+    navLinks.classList.add('open');
+    hamburger.classList.add('active');
+    overlay.classList.add('active');
+    hamburger.setAttribute('aria-expanded','true');
+    document.body.classList.add('no-scroll');
+  }
+  function closeMenu(){
+    navLinks.classList.remove('open');
+    hamburger.classList.remove('active');
+    overlay.classList.remove('active');
+    hamburger.setAttribute('aria-expanded','false');
+    document.body.classList.remove('no-scroll');
+  }
+  function toggleMenu(){
+    if(navLinks.classList.contains('open')){closeMenu()}else{openMenu()}
+  }
+
+  hamburger.addEventListener('click',toggleMenu);
+  overlay.addEventListener('click',closeMenu);
+  $$('a',navLinks).forEach(function(a){a.addEventListener('click',closeMenu)});
+
+  /* ==========================================
+     MENU TABS
+  ========================================== */
+  $$('.menu-tab').forEach(function(tab){
+    tab.addEventListener('click',function(){
+      $$('.menu-tab').forEach(function(t){t.classList.remove('active');t.setAttribute('aria-selected','false')});
+      $$('.menu-panel').forEach(function(p){p.classList.remove('active')});
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected','true');
+      var panel=$('#panel-'+tab.dataset.tab);
+      if(panel)panel.classList.add('active');
+    });
+  });
+
+  /* ==========================================
+     SCROLL REVEAL
+  ========================================== */
+  var observer=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}
+    });
+  },{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+  $$('.reveal').forEach(function(el){observer.observe(el)});
+
+  /* ==========================================
+     FORM VALIDATION & SUBMISSION
+  ========================================== */
+  window.resetForm=function(formId,successId,btnId,btnText){
+    var form=$('#'+formId);
+    var success=$('#'+successId);
+    var btn=$('#'+btnId);
+    if(form){form.style.display='';form.reset();$$('.input-error',form).forEach(function(i){i.classList.remove('input-error')})}
+    if(success)success.classList.remove('show');
+    if(btn){btn.disabled=false;btn.textContent=btnText}
+  };
+
+  function validateEmail(email){return/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)}
+
+  function handleForm(formId,successId,btnId,btnText){
+    var form=$('#'+formId);
+    var success=$('#'+successId);
+    var btn=$('#'+btnId);
+    if(!form||!success||!btn)return;
+
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      // Clear previous errors
+      $$('.input-error',form).forEach(function(i){i.classList.remove('input-error')});
+
+      var valid=true;
+      // Check required fields
+      $$('[required]',form).forEach(function(input){
+        if(!input.value.trim()){
+          valid=false;
+          input.classList.add('input-error');
+          input.addEventListener('input',function(){this.classList.remove('input-error')},{once:true});
+        }
+      });
+      // Email validation
+      var emailField=$('[type="email"]',form);
+      if(emailField&&emailField.value&&!validateEmail(emailField.value)){
+        valid=false;
+        emailField.classList.add('input-error');
+        emailField.addEventListener('input',function(){this.classList.remove('input-error')},{once:true});
+      }
+      if(!valid){
+        // Focus first error
+        var firstErr=$('.input-error',form);
+        if(firstErr)firstErr.focus();
+        return;
+      }
+
+      // Simulate submission
+      btn.disabled=true;
+      btn.innerHTML='<span class="spinner"></span>Sending...';
+
+      setTimeout(function(){
+        form.style.display='none';
+        success.classList.add('show');
+        btn.disabled=false;
+        btn.textContent=btnText;
+      },1500);
+    });
+  }
+
+  handleForm('reservationForm','resSuccess','resSubmitBtn','Confirm Reservation');
+  handleForm('contactForm','conSuccess','conSubmitBtn','Send Message');
+
+  // Set min date on reservation
+  var dateInput=$('#resDate');
+  if(dateInput){
+    var today=new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min',today);
+  }
+
+  /* ==========================================
+     NEWSLETTER FORM
+  ========================================== */
+  var nlForm=$('#newsletterForm');
+  var nlSuccess=$('#newsletterSuccess');
+  if(nlForm){
+    nlForm.addEventListener('submit',function(e){
+      e.preventDefault();
+      var input=$('input[type="email"]',nlForm);
+      if(!input||!input.value.trim()||!validateEmail(input.value)){
+        if(input){input.style.borderColor='var(--error)';input.addEventListener('input',function(){this.style.borderColor=''},{once:true})}
+        return;
+      }
+      var btn=$('.btn',nlForm);
+      if(btn){btn.disabled=true;btn.innerHTML='<span class="spinner"></span>Subscribing...'}
+      setTimeout(function(){
+        nlForm.style.display='none';
+        nlSuccess.classList.add('show');
+      },1200);
+    });
+  }
+
+  /* ==========================================
+     GALLERY LIGHTBOX
+  ========================================== */
+  var lightbox=$('#lightbox');
+  var lightboxImg=$('#lightboxImg');
+  var lightboxCaption=$('#lightboxCaption');
+  var galItems=$$('.gal-item');
+  var currentIdx=0;
+
+  var galleryData=galItems.map(function(item){
+    var img=$('img',item);
+    var caption=$('.gal-overlay span',item);
+    return{src:img?img.src:'',alt:img?img.alt:'',caption:caption?caption.textContent:''}
+  });
+
+  function openLightbox(idx){
+    currentIdx=idx;
+    updateLightbox();
+    lightbox.classList.add('open');
+    document.body.classList.add('no-scroll');
+  }
+  function closeLightbox(){
+    lightbox.classList.remove('open');
+    document.body.classList.remove('no-scroll');
+  }
+  function updateLightbox(){
+    var data=galleryData[currentIdx];
+    if(!data)return;
+    lightboxImg.src=data.src;
+    lightboxImg.alt=data.alt;
+    lightboxCaption.textContent=data.caption;
+  }
+  function prevImage(){
+    currentIdx=(currentIdx-1+galleryData.length)%galleryData.length;
+    updateLightbox();
+  }
+  function nextImage(){
+    currentIdx=(currentIdx+1)%galleryData.length;
+    updateLightbox();
+  }
+
+  galItems.forEach(function(item,idx){
+    item.addEventListener('click',function(){openLightbox(idx)});
+  });
+  $('#lightboxClose').addEventListener('click',closeLightbox);
+  $('#lightboxPrev').addEventListener('click',prevImage);
+  $('#lightboxNext').addEventListener('click',nextImage);
+  lightbox.addEventListener('click',function(e){if(e.target===lightbox)closeLightbox()});
+
+  // Keyboard navigation
+  document.addEventListener('keydown',function(e){
+    if(!lightbox.classList.contains('open'))return;
+    if(e.key==='Escape')closeLightbox();
+    if(e.key==='ArrowLeft')prevImage();
+    if(e.key==='ArrowRight')nextImage();
+  });
+
+  /* ==========================================
+     PAGE MODALS
+  ========================================== */
+  var pageModals=$$('.page-modal');
+
+  function openPageModal(id){
+    // Close any open modals first
+    pageModals.forEach(function(m){m.classList.remove('open')});
+    var modal=$('#page-'+id);
+    if(modal){
+      modal.classList.add('open');
+      document.body.classList.add('no-scroll');
+      modal.scrollTop=0;
+    }
+  }
+  function closePageModals(){
+    pageModals.forEach(function(m){m.classList.remove('open')});
+    document.body.classList.remove('no-scroll');
+  }
+
+  // Links that open page modals
+  $$('[data-page]').forEach(function(link){
+    link.addEventListener('click',function(e){
+      e.preventDefault();
+      openPageModal(this.dataset.page);
+    });
+  });
+
+  // Close buttons
+  pageModals.forEach(function(modal){
+    var closeBtn=$('.page-modal-close',modal);
+    if(closeBtn){
+      closeBtn.addEventListener('click',closePageModals);
+    }
+    modal.addEventListener('click',function(e){
+      if(e.target===modal)closePageModals();
+    });
+  });
+
+  // Escape key closes modals
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+      if(lightbox.classList.contains('open'))return; // lightbox handles its own escape
+      closePageModals();
+    }
+  });
+
+  /* ==========================================
+     GIFT CARD SELECTOR
+  ========================================== */
+  var giftCards=$$('.gift-card');
+  var giftCustom=$('#giftCustom');
+  var giftBuyBtn=$('#giftBuyBtn');
+  var giftSuccess=$('#giftSuccess');
+  var selectedAmount=100;
+
+  function updateGiftBtn(){
+    if(giftBuyBtn)giftBuyBtn.textContent='Purchase Gift Card — $'+selectedAmount;
+  }
+
+  giftCards.forEach(function(card){
+    card.addEventListener('click',function(){
+      giftCards.forEach(function(c){c.classList.remove('selected')});
+      card.classList.add('selected');
+      selectedAmount=parseInt(card.dataset.amount)||100;
+      if(giftCustom)giftCustom.value='';
+      updateGiftBtn();
+    });
+  });
+
+  if(giftCustom){
+    giftCustom.addEventListener('input',function(){
+      var val=parseInt(this.value);
+      if(val>=25&&val<=1000){
+        giftCards.forEach(function(c){c.classList.remove('selected')});
+        selectedAmount=val;
+        updateGiftBtn();
+      }
+    });
+  }
+
+  if(giftBuyBtn){
+    giftBuyBtn.addEventListener('click',function(){
+      giftBuyBtn.disabled=true;
+      giftBuyBtn.innerHTML='<span class="spinner"></span>Processing...';
+      setTimeout(function(){
+        giftBuyBtn.style.display='none';
+        if(giftSuccess)giftSuccess.classList.add('show');
+      },1500);
+    });
+  }
+
+  /* ==========================================
+     BACK TO TOP
+  ========================================== */
+  var backToTop=$('#backToTop');
+  if(backToTop){
+    window.addEventListener('scroll',function(){
+      backToTop.classList.toggle('visible',window.scrollY>500);
+    },{passive:true});
+    backToTop.addEventListener('click',function(){
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  }
+
+  /* ==========================================
+     SMOOTH SCROLL FOR ALL ANCHOR LINKS
+  ========================================== */
+  document.addEventListener('click',function(e){
+    var link=e.target.closest('a[href^="#"]');
+    if(!link)return;
+    var href=link.getAttribute('href');
+    if(href==='#')return; // skip bare hash links (page modals)
+    var target=$(href);
+    if(target){
+      e.preventDefault();
+      var offset=80;
+      var top=target.getBoundingClientRect().top+window.pageYOffset-offset;
+      window.scrollTo({top:top,behavior:'smooth'});
+    }
+  });
+
+})();
+</script>
+</body>
+</html>
